@@ -1,0 +1,33 @@
+[package]
+name = "silicon-sca"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+authors = ["LIMITLESS (Barbu Mario-Mihael)"]
+description = "Pure-Rust FIPS 140-3 / ISO 17825 hardware cryptographic side-channel & fault-analysis assurance suite: 1st/2nd-order CPA, Welch's t-test TVLA, jitter resynchronization, Piret-Quisquater AES-128 DFA, Boolean masking & dual-redundancy verification"
+license-file = "LICENSE"
+publish = false
+keywords = ["side-channel", "cpa", "tvla", "dfa", "aes"]
+categories = ["cryptography", "command-line-utilities", "science"]
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+hex = "0.4"
+rand_chacha = "0.3"
+rand_core = "0.6"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+
+[dev-dependencies]
+tempfile = "3.27"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
